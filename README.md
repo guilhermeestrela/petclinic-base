@@ -18,6 +18,6 @@ npm exec nx show projects --json
 npm exec nx graph
 ```
 
-The workspace currently has no product projects. Add real Petclinic applications and libraries with Nx generators when their behavior and ownership are defined; add lint, typecheck, build, unit, and end-to-end commands as those projects expose the corresponding targets.
+The frontend shell is the first product project. Start it with `npm exec nx serve frontend`; build it with `npm exec nx build frontend` and run its shell test with `npm exec nx test frontend`.
 
 The proposed implementation slices are tracked in [`docs/feature-plans/`](docs/feature-plans/README.md), with backend and frontend plans separated for each feature.

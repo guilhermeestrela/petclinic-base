@@ -1,6 +1,6 @@
 # Frontend 01: React shell
 
-**Status:** Proposed
+**Status:** Implemented; local verification pending
 
 ## Goal
 
@@ -8,9 +8,9 @@ Create the smallest runnable React application that can host the paired feature 
 
 ## Tasks
 
-- [ ] Add the React entrypoint and root layout using the render mode approved in shared decisions.
-- [ ] Add the minimal route/navigation structure without Petclinic feature behavior.
-- [ ] Add a shell rendering test and document the local start command.
+- [x] Add the React entrypoint and root layout using the existing browser render mode.
+- [x] Add the minimal route/navigation structure without Petclinic feature behavior.
+- [x] Add a shell rendering test and document the local start command.
 
 ## Acceptance
 
