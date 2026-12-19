@@ -6,13 +6,13 @@ This plan owns cross-cutting decisions only. Feature request/response fields and
 
 ## Decisions needed
 
-- [ ] Choose JavaScript or TypeScript for product code. The workspace TypeScript dependency is tooling, not a validated product-language decision.
-- [ ] Select exact React, React DOM, and Express versions. Node.js `24.24.0`, npm `11.21.3`, Nx `24.1.0`, and Tailwind v4 are already repository engineering choices.
-- [ ] Confirm React rendering mode and the React/Express project split in the current Nx harness.
+- [x] Choose TypeScript for product frontend code; backend language remains open.
+- [x] Select React and React DOM `19.3.1`; Express version remains open until its project is introduced. Node.js `24.24.0`, npm `11.21.3`, Nx `24.1.0`, and Tailwind v4 are already repository engineering choices.
+- [x] Use client rendering with Vite for React and a separate app project for Express when that app is established. See ADR 0009.
 - [ ] Choose the API style and shared validation/error conventions. The Spring MVC routes and legacy `/vets` JSON envelope are evidence, not the new API contract.
 - [ ] Decide whether API errors carry stable codes or localized text, and how the client locale is conveyed. Default/fallback locale behavior remains in the frontend localization plan.
 - [ ] Choose the PostgreSQL client, schema/migration tool, and integration-test database approach. Start with a clean database; historical data import is not required.
-- [ ] Select unit, HTTP-boundary, and browser test tooling and Nx targets.
+- [ ] Select HTTP-boundary and browser test tooling and Nx targets. The React shell uses Vitest `4.1.0`, Testing Library `16.3.3`, and Nx run targets.
 - [ ] Decide whether the Express shell exposes a health endpoint and its contract. Kubernetes probes are planned separately.
 
 ## Ready when
