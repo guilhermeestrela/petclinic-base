@@ -8,6 +8,27 @@ export interface AppConfig {
   pgPassword: string;
   pgSsl: boolean;
   logLevel: 'fatal' | 'error' | 'warn' | 'info' | 'debug' | 'trace';
+  /** Full PostgreSQL connection URL for the application. */
+  databaseUrl: string;
+  /**
+   * Full PostgreSQL connection URL for integration tests.
+   * Must be set when running tests and never falls back to `databaseUrl`.
+   */
+  testDatabaseUrl: string;
+}
+
+function buildDatabaseUrl(params: {
+  host: string;
+  port: number;
+  database: string;
+  user: string;
+  password: string;
+  ssl: boolean;
+}): string {
+  const sslParam = params.ssl ? '&sslmode=require' : '';
+  return (
+    `postgresql://${params.user}:${encodeURIComponent(params.password)}@${params.host}:${params.port}/${params.database}${sslParam}`
+  );
 }
 
 function parseBoolean(value: string | undefined, fallback: boolean): boolean {
@@ -29,6 +50,23 @@ export function load(): AppConfig {
   const pgSsl = parseBoolean(process.env.PG_SSL, false);
   const logLevel = parseLogLevel(process.env.LOG_LEVEL);
 
+  const databaseUrl = buildDatabaseUrl({
+    host: pgHost,
+    port: pgPort,
+    database: pgDatabase,
+    user: pgUser,
+    password: pgPassword,
+    ssl: pgSsl,
+  });
+
+  const testDatabaseUrl = process.env.TEST_DATABASE_URL;
+  if (!testDatabaseUrl) {
+    throw new Error(
+      'TEST_DATABASE_URL is required for running tests. ' +
+        'Set it to a dedicated disposable PostgreSQL database URL.',
+    );
+  }
+
   return {
     port,
     nodeEnv,
@@ -39,6 +77,8 @@ export function load(): AppConfig {
     pgPassword,
     pgSsl,
     logLevel,
+    databaseUrl,
+    testDatabaseUrl,
   };
 }
 
@@ -53,7 +93,8 @@ function parsePort(value: string | undefined, fallback: number): number {
 
 function parseEnv(value: string | undefined): AppConfig['nodeEnv'] {
   if (value === undefined) return 'development';
-  if (['development', 'test', 'production'].includes(value)) return value as AppConfig['nodeEnv'];
+  if (['development', 'test', 'production'].includes(value))
+    return value as AppConfig['nodeEnv'];
   throw new Error(`Invalid NODE_ENV: "${value}"`);
 }
 

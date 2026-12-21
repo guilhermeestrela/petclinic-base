@@ -11,11 +11,15 @@ describe('config', () => {
         key.startsWith('PG') ||
         key === 'PORT' ||
         key === 'NODE_ENV' ||
-        key === 'LOG_LEVEL'
+        key === 'LOG_LEVEL' ||
+        key === 'TEST_DATABASE_URL'
       ) {
         delete process.env[key];
       }
     }
+    // Set TEST_DATABASE_URL by default so most tests can run
+    process.env.TEST_DATABASE_URL =
+      'postgresql://test:test@localhost:5432/petclinic_test';
   });
 
   afterEach(() => {
@@ -23,6 +27,8 @@ describe('config', () => {
   });
 
   it('loads defaults when no env vars are set', () => {
+    process.env.TEST_DATABASE_URL =
+      'postgresql://test:test@localhost:5432/petclinic_test';
     const cfg = load();
     expect(cfg.port).toBe(3000);
     expect(cfg.nodeEnv).toBe('development');
@@ -33,6 +39,17 @@ describe('config', () => {
     expect(cfg.pgPassword).toBe('');
     expect(cfg.pgSsl).toBe(false);
     expect(cfg.logLevel).toBe('info');
+    expect(cfg.databaseUrl).toBe(
+      'postgresql://petclinic:@localhost:5432/petclinic',
+    );
+    expect(cfg.testDatabaseUrl).toBe(
+      'postgresql://test:test@localhost:5432/petclinic_test',
+    );
+  });
+
+  it('throws when TEST_DATABASE_URL is missing', () => {
+    delete process.env.TEST_DATABASE_URL;
+    expect(() => load()).toThrow();
   });
 
   it('parses PORT from environment', () => {
