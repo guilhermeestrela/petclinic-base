@@ -8,9 +8,9 @@ Validate and persist a new owner.
 
 ## Tasks
 
-- [ ] Define the create request and field-error representation in the API contract.
+- [ ] Implement `POST /owners` using the shared `OwnerInput` schema and `VALIDATION_FAILED` field codes in [OpenAPI](../../contracts/petclinic-api.yaml).
 - [ ] Validate required first/last name (max 30 each), address (max 255), city (max 80), and exactly ten phone digits.
-- [ ] Persist a valid owner and return the approved created result with its identifier.
+- [ ] Persist valid input and return HTTP 201, the created owner, and a `Location` header containing its profile URL.
 - [ ] Add use-case tests and HTTP tests for valid input, each boundary, missing/blank fields, and no-write-on-invalid behavior.
 
 ## Acceptance

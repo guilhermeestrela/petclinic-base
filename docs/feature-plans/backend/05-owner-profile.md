@@ -8,11 +8,11 @@ Return one owner's profile, pets, and visits to the frontend.
 
 ## Dependencies
 
-Owner search contract and the agreed missing-owner response.
+Owner search and shared API error convention in [OpenAPI](../../contracts/petclinic-api.yaml).
 
 ## Tasks
 
-- [ ] Define the profile response needed by the UI without exposing persistence models.
+- [ ] Implement `GET /owners/{ownerId}` using the `OwnerProfile` response schema, without exposing persistence models.
 - [ ] Implement a read use case that fetches the owner and the pets/visits required by the profile.
 - [ ] Enforce that every returned pet and visit belongs to the requested owner.
 - [ ] Add unit/query and HTTP tests for an owner with data, an owner without pets/visits, a missing owner, and association boundaries.
@@ -21,7 +21,7 @@ Owner search contract and the agreed missing-owner response.
 
 - Existing owner profile data includes personal fields, pets, and visits.
 - No child record from another owner is returned.
-- Missing-owner status/body follow the agreed contract; do not infer 404 from the Spring exception.
+- Missing owner returns 404 `NOT_FOUND` using the shared error response.
 - Query is read-only.
 
 ## Sources

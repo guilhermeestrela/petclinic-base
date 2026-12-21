@@ -8,12 +8,12 @@ Provide a paginated owner search by last-name prefix.
 
 ## Dependencies
 
-PostgreSQL foundation and an agreed owner-search request/response shape.
+PostgreSQL foundation. The endpoint shape is fixed in [OpenAPI](../../contracts/petclinic-api.yaml).
 
 ## Tasks
 
 - [ ] Normalize a missing last name to an empty prefix; trim outer whitespace from a supplied value.
-- [ ] Query by prefix and return five results per page with page metadata. Define zero/one/multiple-result representation in the API contract; do not implement Spring redirects in Express.
+- [ ] Implement `GET /owners?lastNamePrefix=&page=1`; a missing prefix means all owners. Return zero, one, or several results using the same five-item paginated response. Out-of-range pages resolve to page one.
 - [ ] Resolve invalid/out-of-range pages to page one according to the contract.
 - [ ] Add unit tests for normalization/paging and HTTP tests for zero, one, multiple, out-of-range, and repository-failure cases.
 

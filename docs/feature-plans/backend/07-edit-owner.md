@@ -12,7 +12,7 @@ Owner profile query and create-owner field validation.
 
 ## Tasks
 
-- [ ] Define the update request and missing-owner/field-error responses.
+- [ ] Implement `PUT /owners/{ownerId}` with the shared `OwnerInput` schema; return 404 `NOT_FOUND` or 400 `VALIDATION_FAILED` as applicable.
 - [ ] Load the owner by route ID; treat identity as server-owned and accept only editable contact fields.
 - [ ] Reuse create-owner validation and persist only valid updates.
 - [ ] Add use-case and HTTP tests for valid update, invalid phone/fields, missing owner, and attempted identity substitution.

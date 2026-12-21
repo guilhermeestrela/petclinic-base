@@ -8,7 +8,7 @@ Keep unexpected server failures and validation errors safe and consistent at the
 
 ## Tasks
 
-- [ ] Finalize the shared API error convention from shared decisions: stable error codes/fields, status mapping, and validation representation.
+- [ ] Implement the shared API error convention: HTTP 400 `VALIDATION_FAILED` with field codes; HTTP 404 `NOT_FOUND`; HTTP 409 `PET_NAME_ALREADY_EXISTS` with `name: DUPLICATE`; HTTP 500 `INTERNAL_ERROR`. See [OpenAPI](../../contracts/petclinic-api.yaml).
 - [ ] Add centralized Express error handling that maps expected validation/domain errors to that contract.
 - [ ] Return a generic unexpected-failure response; keep exception, SQL, stack, and configuration details in server-side diagnostics only.
 - [ ] Add HTTP tests for expected validation errors, unknown failures, and absence of internal details in response bodies.

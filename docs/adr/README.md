@@ -21,5 +21,7 @@ These records document target engineering choices for the Petclinic implementati
 | [0003](0003-fixed-runtime-and-framework-versions.md) | Pin Node.js and primary framework versions | Accepted |
 | [0007](0007-tailwind-for-react-component-styling.md) | Use Tailwind CSS for React component styling | Accepted |
 | [0008](0008-confirmed-target-stack.md) | Record the confirmed Petclinic product stack and open implementation details | Accepted |
+| [0009](0009-typescript-and-application-split.md) | Use TypeScript and separate frontend and backend applications | Accepted |
+| [0010](0010-application-toolchain-and-api-conventions.md) | Set application toolchain and API conventions | Accepted |
 
 Start new records from [template.md](template.md).

@@ -6,15 +6,15 @@
 
 Expose a read-only paginated veterinarian query for the frontend directory.
 
-## Dependencies and open decisions
+## Dependencies and fixed behavior
 
 - Backend shell and PostgreSQL foundation.
-- Decide the alphabetical key, tie-breaker, and collation before implementing ordering. Alphabetical order is confirmed; the exact comparison is open.
-- Decide how initial veterinarian/specialty data is provisioned. Historical data migration is not required; do not copy legacy seed data without approval.
+- Order case-insensitively by last name, first name, then numeric ID. The ordering applies consistently to every page.
+- Do not migrate historical database data. Keep production seed content outside this read-only feature; add the legacy sample dataset only as a development/test fixture. An empty production catalog is valid.
 
 ## Tasks
 
-- [ ] Define the target list request/response contract, including page indexing and empty results. Do not copy `/vets` or the legacy JAXB envelope automatically.
+- [ ] Implement `GET /veterinarians?page=1` using [OpenAPI](../../contracts/petclinic-api.yaml): one-based page index, five records per page, empty `data` for an empty catalog, and page 1 for an invalid or out-of-range integer.
 - [ ] Implement a read use case/query over PostgreSQL with five results per page and the approved alphabetical order.
 - [ ] Add API-boundary tests for valid, empty, invalid/out-of-range pages, ordering, and data-access failure.
 
@@ -23,6 +23,7 @@ Expose a read-only paginated veterinarian query for the frontend directory.
 - Returns paginated data with the fields agreed for the frontend.
 - Empty catalog is a valid result; out-of-range pages resolve to the first page according to the contract.
 - No veterinarian create/edit/delete routes are added.
+- Only `GET /api/v1/veterinarians` is exposed; its response uses the shared paginated JSON schema.
 - Failures do not leak SQL, stack traces, or configuration.
 
 ## Sources

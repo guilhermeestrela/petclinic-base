@@ -8,11 +8,11 @@ Validate and save a future visit for a pet belonging to the selected owner.
 
 ## Dependencies
 
-Owner profile, add-pet, PostgreSQL foundation, and the visit request/error contract.
+Owner profile, add-pet, PostgreSQL foundation, and the `VisitInput` contract in [OpenAPI](../../contracts/petclinic-api.yaml).
 
 ## Tasks
 
-- [ ] Define visit request/response fields and date representation.
+- [ ] Implement `POST /owners/{ownerId}/pets/{petId}/visits` using ISO `YYYY-MM-DD` dates and return HTTP 201 with the created visit.
 - [ ] Require a date later than today in `America/Sao_Paulo`; reject null/blank, today, and past values.
 - [ ] Require a nonblank description up to 255 characters.
 - [ ] Verify the selected pet belongs to the selected owner before saving; add no time/date exclusivity rule.

@@ -1,28 +1,42 @@
 # Shared implementation decisions
 
-**Status:** Proposed; resolve before starting the affected plan
+**Status:** Resolved for implementation
 
-This plan owns cross-cutting decisions only. Feature request/response fields and UI behavior belong in the paired backend/frontend plans. A decision in one feature must not block unrelated work.
+This plan records the cross-cutting choices that apply to the paired backend and frontend plans. These are engineering decisions for this repository; they do not change validated Petclinic behavior.
 
-## Decisions needed
+## Decisions
 
-- [ ] Choose JavaScript or TypeScript for product code. The workspace TypeScript dependency is tooling, not a validated product-language decision.
-- [ ] Select exact React, React DOM, and Express versions. Node.js `24.24.0`, npm `11.21.3`, Nx `24.1.0`, and Tailwind v4 are already repository engineering choices.
-- [ ] Confirm React rendering mode and the React/Express project split in the current Nx harness.
-- [ ] Choose the API style and shared validation/error conventions. The Spring MVC routes and legacy `/vets` JSON envelope are evidence, not the new API contract.
-- [ ] Decide whether API errors carry stable codes or localized text, and how the client locale is conveyed. Default/fallback locale behavior remains in the frontend localization plan.
-- [ ] Choose the PostgreSQL client, schema/migration tool, and integration-test database approach. Start with a clean database; historical data import is not required.
-- [ ] Select unit, HTTP-boundary, and browser test tooling and Nx targets.
-- [ ] Decide whether the Express shell exposes a health endpoint and its contract. Kubernetes probes are planned separately.
+- Use TypeScript for all application code.
+- Keep one React frontend Nx application and one Express backend Nx application. Each has independent entrypoints, composition roots, build targets, and start targets. Additional service applications require separate domain evidence.
+- Build the React app as a Vite single-page application using React Router.
+- Define the HTTP API as REST/JSON under `/api/v1`. Keep its OpenAPI contract at [`../contracts/petclinic-api.yaml`](../contracts/petclinic-api.yaml); backend feature plans update that contract before paired frontend implementation begins.
+- Send `Accept-Language: pt-BR` or `Accept-Language: en` from the frontend. API responses use stable error codes and field codes; user-facing translations live in the frontend.
+- Use PostgreSQL through `pg`, SQL migrations through `node-pg-migrate`, and PostgreSQL for integration tests. Do not use an ORM or support another database.
+- Use Vitest for unit/component tests, Supertest for HTTP tests, and Playwright for browser flows. Nx targets own those commands. Integration tests use a dedicated disposable PostgreSQL database and never target a developer's configured application database.
+- Expose `GET /healthz` for process liveness and `GET /readyz` for readiness. Readiness returns 503 when PostgreSQL cannot accept a connection; liveness does not depend on PostgreSQL.
+- Do not include authentication in the initial scope. Local network context does not establish network ACLs or remove the need for safe errors and secret handling.
+- Deploy frontend and backend as separate Kubernetes workloads. Run both apps and PostgreSQL through Docker Compose for local development. PostgreSQL remains its own service and is not embedded in either application image.
+- Default and fallback UI locale is Portuguese (Brazil). Support English. Persist an explicit user selection in `localStorage`; missing or invalid preferences resolve to `pt-BR`.
+- Veterinarian pages contain five entries and use database-backed pagination ordered by last name, first name, then stable ID, with deterministic case-insensitive ordering. Do not require a production seed dataset or run a legacy database migration; a development seed fixture can use the historical sample data, and empty results remain valid.
 
-## Ready when
+## Shared API error convention
 
-- Cross-cutting decisions are recorded in ADRs or contract documents under `docs/`.
-- Feature-specific questions remain in their paired plans and do not block unrelated slices.
-- No open decision is filled by copying Java/Spring, JPA, Thymeleaf, Maven, or Gradle mechanics.
+- Validation errors return HTTP 400 with `error.code: "VALIDATION_FAILED"` and a `fields` object keyed by request field; each value is a stable code such as `REQUIRED`, `TOO_LONG`, `INVALID_FORMAT`, or `INVALID_DATE`.
+- Missing route resources return HTTP 404 with `error.code: "NOT_FOUND"`.
+- Owner-scoped duplicate pet names return HTTP 409 with `error.code: "PET_NAME_ALREADY_EXISTS"` and the `name` field code `DUPLICATE`.
+- Unexpected errors return HTTP 500 with `error.code: "INTERNAL_ERROR"`. Responses never include exception, SQL, configuration, or stack details.
+- Error codes and field codes are stable API values, not translated prose. The frontend maps them to localized messages.
+
+## Exact runtime and library versions
+
+Keep package manifest entries exact and the npm lockfile synchronized. The frontend pins are listed in [Frontend 01](frontend/01-react-shell.md); backend and test pins are listed in [Backend 01](backend/01-express-shell.md) and [Backend 02](backend/02-postgresql-foundation.md). Keep Nx plugins aligned with Nx `24.1.0`.
+
+## Readiness
+
+Cross-cutting decisions are resolved. Remaining checkboxes in the feature plans describe implementation work, not unanswered product or architecture decisions. Backend feature plans publish their endpoint schemas and examples in the OpenAPI contract before paired frontend work starts.
 
 ## Sources
 
-- `../../../spring-petclinic/_reversa_sdd/validated-decisions.md`, `TARGET-STACK-01`, D-02, D-05, D-06
+- `../../../spring-petclinic/_reversa_sdd/validated-decisions.md`
 - `../../../spring-petclinic/_reversa_sdd/architecture.md`
-- `../adr/0002-application-architecture.md`, `0003-fixed-runtime-and-framework-versions.md`, `0008-confirmed-target-stack.md`
+- `../adr/0002-application-architecture.md`, `0003-fixed-runtime-and-framework-versions.md`, `0008-confirmed-target-stack.md`, `0009-typescript-and-application-split.md`, `0010-application-toolchain-and-api-conventions.md`

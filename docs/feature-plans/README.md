@@ -16,7 +16,7 @@ These are target-side plans for the Petclinic rewrite, grounded in validated Rev
 
 | Feature | Backend implementation | Frontend implementation | Notes |
 | --- | --- | --- | --- |
-| Veterinarian directory | [Backend](backend/03-veterinarian-directory.md) | [Frontend](frontend/02-veterinarian-directory.md) | Initial data and exact sort details remain open |
+| Veterinarian directory | [Backend](backend/03-veterinarian-directory.md) | [Frontend](frontend/02-veterinarian-directory.md) | Five-item pages; last name, first name, stable ID |
 | Owner search | [Backend](backend/04-owner-search.md) | [Frontend](frontend/03-owner-search.md) | Prefix search, five-item pages |
 | Owner profile | [Backend](backend/05-owner-profile.md) | [Frontend](frontend/04-owner-profile.md) | Owner, pets, and visits |
 | Create owner | [Backend](backend/06-create-owner.md) | [Frontend](frontend/05-create-owner.md) | Field validation and form |
@@ -38,8 +38,8 @@ These are target-side plans for the Petclinic rewrite, grounded in validated Rev
 ## Agent handoff rules
 
 - Read both plans for the assigned feature, but edit only the side assigned to you.
-- Backend agents publish the approved API contract in the backend plan or linked contract file before frontend work starts.
+- Backend agents update [`contracts/petclinic-api.yaml`](../contracts/petclinic-api.yaml) with endpoint schemas and examples before paired frontend work starts.
 - Frontend agents consume that contract. Client checks improve usability; backend validation remains authoritative.
 - Include focused unit tests on each side, HTTP-boundary tests in backend plans, and the integrated browser flow in frontend plans.
-- Preserve open decisions as open. Do not infer API status/body, initial veterinarian data, authentication, service boundaries, or deployment behavior from the legacy implementation.
+- Use the settled shared decisions. Do not copy legacy API status/body or assume legacy data must be migrated. There is no authentication in the initial scope; no additional backend service boundaries are established.
 - Update the plan status and report the exact verification run after implementation.

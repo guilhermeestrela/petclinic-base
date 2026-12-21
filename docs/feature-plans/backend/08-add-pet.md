@@ -9,14 +9,14 @@ Expose a read-only pet-type catalog and add a pet to one existing owner.
 ## Dependencies and decisions
 
 - Owner profile and PostgreSQL foundation.
-- Agree the catalog/create API contracts and how PostgreSQL enforces case-insensitive unique pet names within one owner.
+- Use the catalog/create API schemas in [OpenAPI](../../contracts/petclinic-api.yaml). Enforce case-insensitive unique pet names within an owner with a PostgreSQL unique expression index.
 
 ## Tasks
 
-- [ ] Add a read-only pet-type query ordered by name and define the public selection fields.
+- [ ] Implement `GET /pet-types`, returning `id` and `name`, ordered by name then ID.
 - [ ] Validate pet name (required, max 30), birth date (required, not after today in `America/Sao_Paulo`), and a known required type.
 - [ ] Verify the route owner exists; associate the pet only with that owner.
-- [ ] Enforce case-insensitive duplicate names within the same owner without trimming the pet name. Map only the agreed uniqueness conflict; do not swallow other database failures.
+- [ ] Enforce case-insensitive duplicate names within the same owner without trimming the pet name. Return 409 `PET_NAME_ALREADY_EXISTS`; do not swallow other database failures.
 - [ ] Add use-case and PostgreSQL integration tests for valid/invalid data, unknown type, duplicate/racing duplicate, and owner association; add HTTP tests for the catalog and create route.
 
 ## Acceptance

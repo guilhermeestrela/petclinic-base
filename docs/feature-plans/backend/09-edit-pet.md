@@ -8,11 +8,11 @@ Update a pet's editable fields while preserving its identity and owner associati
 
 ## Dependencies
 
-Add-pet contract, validation, type catalog, and duplicate-name policy.
+Add-pet contract, validation, type catalog, and duplicate-name policy in [OpenAPI](../../contracts/petclinic-api.yaml).
 
 ## Tasks
 
-- [ ] Define the update request and field-error response.
+- [ ] Implement `PUT /owners/{ownerId}/pets/{petId}` using `PetInput`; return 404 for a missing or wrong-owner pet, and 400/409 for validation/duplicate errors.
 - [ ] Load the pet through the selected owner; reject a pet ID that is not in that owner's collection.
 - [ ] Reuse add-pet validation. Allow the pet to keep its own current name, but reject a case-insensitive name used by another pet of the same owner.
 - [ ] Add use-case, PostgreSQL, and HTTP tests for valid edit, same-name update, duplicate, future birth date, unknown type, and wrong-owner pet ID.

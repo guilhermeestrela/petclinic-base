@@ -1,0 +1,15 @@
+{
+  "app": {
+    "name": "Petclinic"
+  },
+  "errors": {
+    "UNKNOWN_ERROR": "Ocorreu um erro inesperado.",
+    "NOT_FOUND": "O recurso solicitado não foi encontrado.",
+    "UNAUTHORIZED": "Você não está autorizado a realizar esta ação.",
+    "FORBIDDEN": "Você não tem permissão para realizar esta ação.",
+    "VALIDATION_ERROR": "Verifique seus dados e tente novamente.",
+    "CONFLICT": "O recurso solicitado já existe.",
+    "RATE_LIMITED": "Muitas solicitações. Tente novamente mais tarde.",
+    "SERVICE_UNAVAILABLE": "O serviço está temporariamente indisponível. Tente novamente mais tarde."
+  }
+}
