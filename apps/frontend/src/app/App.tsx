@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import { HomePage } from '@pages/home/HomePage';
+import { VeterinariansPage } from '@pages/veterinarians/VeterinariansPage';
 
 export function App() {
   return (
@@ -15,6 +16,7 @@ export function App() {
         <div className="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/veterinarians" element={<VeterinariansPage />} />
           </Routes>
         </div>
       </main>

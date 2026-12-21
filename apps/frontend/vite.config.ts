@@ -15,6 +15,9 @@ export default defineConfig({
       '@shared': resolve(__dirname, 'src/shared'),
       '@app': resolve(__dirname, 'src/app'),
       '@pages': resolve(__dirname, 'src/pages'),
+      '@widgets': resolve(__dirname, 'src/widgets'),
+      '@features': resolve(__dirname, 'src/features'),
+      '@entities': resolve(__dirname, 'src/entities'),
     },
   },
   server: {
@@ -29,5 +32,10 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/test-setup.ts',
     css: true,
+    exclude: [
+      '**/node_modules/**',
+      '**/dist/**',
+      '**/tests/**/*.spec.ts',
+    ],
   },
 });

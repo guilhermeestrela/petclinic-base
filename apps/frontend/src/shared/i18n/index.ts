@@ -1,5 +1,5 @@
-import en from './locales/en.json';
-import ptBR from './locales/pt-BR.json';
+import en from './locales/en.json' with { type: 'json' };
+import ptBR from './locales/pt-BR.json' with { type: 'json' };
 
 export type SupportedLocale = 'en' | 'pt-BR';
 

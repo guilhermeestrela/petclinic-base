@@ -2,6 +2,14 @@
   "app": {
     "name": "Petclinic"
   },
+  "veterinarians": {
+    "title": "Veterinários",
+    "loading": "Carregando veterinários...",
+    "empty": "Nenhum veterinário encontrado.",
+    "noSpecialties": "Nenhuma especialidade informada",
+    "prevPage": "Anterior",
+    "nextPage": "Próximo"
+  },
   "errors": {
     "UNKNOWN_ERROR": "Ocorreu um erro inesperado.",
     "NOT_FOUND": "O recurso solicitado não foi encontrado.",
