@@ -1,10 +1,13 @@
 import { createApp } from './app';
 import { config } from './config';
+import { createPool } from './db/connection';
 
 export { createApp } from './app';
 export { config } from './config';
 
-const app = createApp();
+const pool = createPool(config.databaseUrl);
+
+const app = createApp({ pool });
 
 const PORT = config.port;
 
