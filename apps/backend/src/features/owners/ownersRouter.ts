@@ -1,20 +1,13 @@
-import { Router, Request, Response } from 'express';
-import { ownersQuery } from './ownersQuery.js';
-import { normalizeLastNamePrefix, validatePage } from './ownersValidation.js';
+import { Router } from 'express';
+import type { Pool } from 'pg';
+import { createOwnerSearchRouter } from './ownerSearchRouter.js';
+import { createOwnerProfileRouter } from './ownerProfileRouter.js';
 
-const router = Router();
+export function ownersRouter(getPool: () => Promise<Pool>): Router {
+  const router = Router();
 
-router.get('/', async (req: Request, res: Response, next) => {
-  try {
-    const lastNamePrefix = normalizeLastNamePrefix(req.query.lastNamePrefix);
-    const page = validatePage(req.query.page);
+  router.use('/search', createOwnerSearchRouter(getPool));
+  router.use('/', createOwnerProfileRouter(getPool));
 
-    const result = await ownersQuery.searchByLastNamePrefix(lastNamePrefix, page);
-
-    res.json(result);
-  } catch (error) {
-    next(error);
-  }
-});
-
-export { router as ownersRouter };
+  return router;
+}

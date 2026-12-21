@@ -15,7 +15,7 @@ export function createApp(deps: CreateAppDeps): Express {
 
   app.use('/api/v1', healthRouter);
   app.use('/api/v1/veterinarians', createVeterinariansRouter(deps));
-  app.use('/api/v1/owners', ownersRouter);
+  app.use('/api/v1/owners', ownersRouter(async () => deps.pool));
 
   app.use((_req: express.Request, res: express.Response) => {
     res.status(404).json({
