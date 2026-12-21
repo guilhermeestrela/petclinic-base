@@ -1,0 +1,11 @@
+{
+  "allowLegacyEdits": true,
+  "allowedPaths": [
+    "apps/**",
+    "contracts/**",
+    "package.json",
+    "nx.json",
+    ".env.example",
+    ".gitignore"
+  ]
+}

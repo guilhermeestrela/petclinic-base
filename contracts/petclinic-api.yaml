@@ -1,0 +1,75 @@
+openapi: "3.0.3"
+info:
+  title: Petclinic API
+  description: API contract for the Petclinic Express backend.
+  version: "1.0.0"
+servers:
+  - url: http://localhost:3000
+paths:
+  /healthz:
+    get:
+      summary: Liveness probe
+      operationId: healthz
+      responses:
+        "200":
+          description: Service is alive.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+        "503":
+          description: Service is unhealthy.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+  /readyz:
+    get:
+      summary: Readiness probe
+      operationId: readyz
+      responses:
+        "200":
+          description: Service is ready to accept traffic.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+        "503":
+          description: Service is not ready.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+            - unhealthy
+            - not ready
+          description: Overall health status.
+        checks:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/CheckStatus"
+          description: Per-component health status.
+    CheckStatus:
+      type: object
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+            - fail
+          description: Component health status.
+        details:
+          type: object
+          description: Component-specific details.
