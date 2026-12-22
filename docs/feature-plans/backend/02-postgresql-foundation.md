@@ -8,7 +8,11 @@ Set up a repeatable PostgreSQL connection and schema-change workflow without des
 
 ## Dependencies
 
-Backend Express shell and the shared decision for PostgreSQL client, schema tool, and integration-test setup.
+Backend Express shell. PostgreSQL is the only supported database. Use `pg` for parameterized SQL and connection pooling, and `node-pg-migrate` for schema changes; no ORM is used.
+
+Use the exact PostgreSQL package versions and workspace ownership in the [dependency pin catalog](../dependency-versions.md). These are repository engineering pins, not validated product requirements.
+
+Use Docker Compose for local PostgreSQL. Integration tests must use a dedicated disposable database configured separately from the application database, and must refuse to run if their dedicated test URL is missing. No historical data is migrated.
 
 ## Tasks
 
@@ -23,6 +27,7 @@ Backend Express shell and the shared decision for PostgreSQL client, schema tool
 - H2/MySQL compatibility is not added.
 - No domain tables are created until a backend feature needs them.
 - Credentials are not exposed in responses or logs.
+- The application database is configured with `DATABASE_URL`; integration tests use `TEST_DATABASE_URL` and never fall back to `DATABASE_URL`.
 
 ## Sources
 
