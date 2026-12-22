@@ -1,6 +1,6 @@
 # Backend 02: PostgreSQL foundation
 
-**Status:** Proposed
+**Status:** Verified
 
 ## Goal
 
@@ -16,10 +16,10 @@ Use Docker Compose for local PostgreSQL. Integration tests must use a dedicated 
 
 ## Tasks
 
-- [ ] Add environment-based PostgreSQL configuration and a reusable connection lifecycle.
-- [ ] Add the approved migration/schema runner with a clean baseline; do not import historical data.
-- [ ] Add an isolated PostgreSQL integration-test setup and one connection/schema smoke test.
-- [ ] Document safe local startup and reset procedures that cannot target an existing database accidentally.
+- [x] Add environment-based PostgreSQL configuration and a reusable connection lifecycle.
+- [x] Add the approved migration/schema runner with a clean baseline; do not import historical data.
+- [x] Add an isolated PostgreSQL integration-test setup and one connection/schema smoke test.
+- [x] Document safe local startup and reset procedures that cannot target an existing database accidentally.
 
 ## Acceptance
 
