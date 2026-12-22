@@ -32,10 +32,10 @@ Do not use an implementation log to override a plan, contract, validated decisio
 ## Finishing a feature
 
 - Update the feature plan status and checkboxes to match the work actually completed. Do not mark acceptance complete when required verification did not run or failed.
-- Backend work updates `contracts/petclinic-api.yaml` before paired frontend work starts. Keep API schemas, behavior, and examples aligned with the backend plan.
+- Backend work updates the canonical [`docs/contracts/petclinic-api.yaml`](contracts/petclinic-api.yaml) before paired frontend work starts. Keep API schemas, behavior, and examples aligned with the backend plan.
 - Add one concise implementation log under `_reversa_forward/` using `<feature>-implementation-log.md`. Older logs under `_reversa_sdd/implementation-logs/` are historical and need not be moved.
 - In the log, record the plan, changed files, decisions/deviations, exact verification command and result, and remaining failures. Separate failures reproduced before the change from failures first observed after it; do not label a failure pre-existing without evidence.
-- Use Nx through `npm exec nx ...`. The backend test target requires the dedicated disposable `TEST_DATABASE_URL` database described by the backend configuration. Report a skipped or unavailable database check as unverified, not passed.
+- Use Nx through `npm exec nx ...`. Keep the Nx backend test target and the backend package test script on the same command path. The target must require the dedicated disposable `TEST_DATABASE_URL` database described by the backend configuration. Report a skipped or unavailable database check as unverified, not passed.
 - Report changed files, verification performed, and unresolved issues in the final handoff. Never infer a passing result from an old log.
 
 ## Compact-context habits
