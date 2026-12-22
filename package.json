@@ -3,14 +3,20 @@
   "version": "0.0.0",
   "license": "MIT",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
   "packageManager": "npm@11.21.3",
   "engines": {
     "node": "24.24.0"
   },
   "devDependencies": {
     "@nx/js": "24.1.0",
+    "@nx/vitest": "24.1.0",
     "@nx/workspace": "24.1.0",
     "nx": "24.1.0",
-    "typescript": "6.0.3"
+    "typescript": "6.0.3",
+    "vite": "8.4.5"
   }
 }

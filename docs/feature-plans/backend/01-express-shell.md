@@ -1,6 +1,6 @@
 # Backend 01: Express shell
 
-**Status:** Proposed
+**Status:** Implemented
 
 ## Goal
 
@@ -12,19 +12,21 @@ Use the exact backend package versions and workspace ownership in the [dependenc
 
 ## Tasks
 
-- [ ] Add the Express composition root and startup/shutdown path in TypeScript using the accepted dependency pins.
-- [ ] Read configuration from environment variables; do not commit secrets.
-- [ ] Add `GET /healthz` process liveness and `GET /readyz` database-backed readiness endpoints. Readiness returns 503 when PostgreSQL is unavailable.
-- [ ] Add focused Vitest and Supertest coverage for startup, configuration, liveness, and readiness.
+- [x] Add the Express composition root and startup/shutdown path in TypeScript using the accepted dependency pins.
+- [x] Read configuration from environment variables; do not commit secrets.
+- [x] Add `GET /healthz` process liveness and `GET /readyz` database-backed readiness endpoints. Readiness returns 503 when PostgreSQL is unavailable.
+- [x] Add focused Vitest and Supertest coverage for startup, configuration, liveness, and readiness.
 
 ## Acceptance
 
-- The server starts with documented local commands and exposes no business routes yet.
-- Backend build and start targets run independently of the frontend application's targets.
-- Missing configuration is diagnosed without logging secrets.
-- No API response or service boundary is invented in the shell.
-- API routes are mounted at `/api/v1`, emit JSON, and use the shared error schema in [the OpenAPI contract](../../contracts/petclinic-api.yaml).
-- No authentication is required in the initial scope.
+- [x] The server starts with documented local commands and exposes no business routes yet.
+- [x] Backend build and start targets run independently of the frontend application's targets.
+- [x] Missing configuration is diagnosed without logging secrets.
+- [x] No API response or service boundary is invented in the shell.
+- [x] API routes are mounted at `/api/v1`, emit JSON, and use the shared error schema in [the OpenAPI contract](../../contracts/petclinic-api.yaml).
+- [x] No authentication is required in the initial scope.
+
+Verified: `npm exec nx test backend` (19/19 passing), `npm exec nx build backend`, `npm exec nx typecheck backend`, and `npm exec nx run backend:start` (healthz 200, readyz 503, unknown route 404 with shared error schema, graceful SIGTERM shutdown).
 
 ## Sources
 

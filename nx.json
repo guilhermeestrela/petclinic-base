@@ -12,5 +12,8 @@
       "inputs": ["production", "^production"]
     }
   },
+  "plugins": [
+    "@nx/vitest"
+  ],
   "analytics": false
 }
