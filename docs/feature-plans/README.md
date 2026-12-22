@@ -4,6 +4,8 @@ Each user-visible slice has a separate **backend plan** and **frontend plan**. B
 
 These are target-side plans for the Petclinic rewrite, grounded in validated Reversa behavior. They do not copy Spring classes, routes, database mappings, or the old implementation task order. Legacy `_reversa_sdd/*/tasks.md` files are evidence, not ready-to-run coding-agent tasks.
 
+For a concise Research, Plan, Implement handoff for each user-facing feature pair, see the [RPI briefs](rpi/README.md). The paired plans below remain the detailed implementation checklists.
+
 ## Execution order
 
 1. Resolve relevant items in [shared decisions](00-shared-decisions.md).

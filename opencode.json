@@ -1,0 +1,9 @@
+{
+  "compaction": {
+    "auto": true,
+    "buffer": "40%",
+    "keep": {
+      "tokens": 6000
+    }
+  }
+}
