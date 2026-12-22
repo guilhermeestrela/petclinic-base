@@ -46,3 +46,15 @@ This is the Petclinic implementation repository. The sibling `../spring-petclini
 - Keep changes focused and consistent with the target architecture. Explain any narrow boundary exception in the code or task summary.
 - When product behavior is introduced, include unit coverage for business rules and important edge cases, plus end-to-end coverage at the user-visible or external boundary. Use the repository's Nx targets and test tools.
 - Report changed files and verification performed; do not claim a command passed unless it was run successfully.
+
+## Execution rules
+
+- Once exploration is complete, start implementing immediately.
+- After compaction, trust the recorded work state.
+- Do not reread reference files unless information is missing
+  or the files have changed.
+- Implement one file at a time.
+- After creating a file, update the progress checklist.
+- If the same action fails twice, change approach or report the blocker.
+- Do not repeat completed exploration.
+- Follow [`docs/agent-workflow.md`](docs/agent-workflow.md) for source-of-truth order, plan status, contract ownership, implementation logs, and verification reporting.
