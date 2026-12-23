@@ -1,6 +1,6 @@
 # Frontend 01: React shell
 
-**Status:** Proposed
+**Status:** In progress — shell implemented and verified; implementation log added.
 
 ## Goal
 
@@ -12,9 +12,9 @@ Use the exact frontend package versions and workspace ownership in the [dependen
 
 ## Tasks
 
-- [ ] Create a standalone Nx frontend application using TypeScript, with its own entrypoint, build/start targets, and root layout, as a Vite single-page app.
-- [ ] Add the minimal React Router route/navigation structure without Petclinic feature behavior.
-- [ ] Add a shell rendering test and document the local start command.
+- [x] Create a standalone Nx frontend application using TypeScript, with its own entrypoint, build/start targets, and root layout, as a Vite single-page app.
+- [x] Add the minimal React Router route/navigation structure without Petclinic feature behavior.
+- [x] Add a shell rendering test and document the local start command.
 
 ## Acceptance
 

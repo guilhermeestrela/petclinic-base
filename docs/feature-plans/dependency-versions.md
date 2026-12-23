@@ -31,7 +31,7 @@ This catalog defines the exact direct package versions for the initial workspace
 | `vitest` | `4.1.0` | Unit and component tests |
 | `jsdom` | `31.3.0` | Component test environment |
 | `@testing-library/react` | `16.3.3` | Component tests |
-| `@testing-library/jest-dom` | `8.0.0` | DOM assertions |
+| `@testing-library/jest-dom` | `7.0.1` | DOM assertions |
 | `@testing-library/dom` | `10.4.1` | Testing Library peer dependency |
 | `@playwright/test` | `1.66.1` | Browser tests |
 
