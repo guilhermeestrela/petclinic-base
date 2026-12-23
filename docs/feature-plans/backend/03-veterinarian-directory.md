@@ -1,6 +1,6 @@
 # Backend 03: Veterinarian directory
 
-**Status:** Proposed
+**Status:** Complete
 
 ## Goal
 
@@ -9,14 +9,14 @@ Expose a read-only paginated veterinarian query for the frontend directory.
 ## Dependencies and open decisions
 
 - Backend shell and PostgreSQL foundation.
-- Decide the alphabetical key, tie-breaker, and collation before implementing ordering. Alphabetical order is confirmed; the exact comparison is open.
-- Decide how initial veterinarian/specialty data is provisioned. Historical data migration is not required; do not copy legacy seed data without approval.
+- Alphabetical key is last name, first name, then stable ID; comparison is deterministic case-insensitive via `lower(...) COLLATE "C"` (settled in the implementation log; not a Reversa-confirmed product requirement).
+- Historical data migration is not required; do not copy legacy seed data without approval.
 
 ## Tasks
 
-- [ ] Define the target list request/response contract, including page indexing and empty results. Do not copy `/vets` or the legacy JAXB envelope automatically.
-- [ ] Implement a read use case/query over PostgreSQL with five results per page and the approved alphabetical order.
-- [ ] Add API-boundary tests for valid, empty, invalid/out-of-range pages, ordering, and data-access failure.
+- [x] Define the target list request/response contract, including page indexing and empty results. Do not copy `/vets` or the legacy JAXB envelope automatically.
+- [x] Implement a read use case/query over PostgreSQL with five results per page and the approved alphabetical order.
+- [x] Add API-boundary tests for valid, empty, invalid/out-of-range pages, ordering, and data-access failure.
 
 ## Acceptance
 
