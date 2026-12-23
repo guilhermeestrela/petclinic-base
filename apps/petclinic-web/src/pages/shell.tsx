@@ -37,6 +37,18 @@ export function Shell(): React.JSX.Element {
           >
             Home
           </NavLink>
+          <NavLink
+            to="/veterinarians"
+            className={({ isActive }) =>
+              `border-b-2 px-3 py-2 text-sm font-medium transition-colors ${
+                isActive
+                  ? "border-brand text-brand"
+                  : "border-transparent text-gray-600 hover:text-gray-900"
+              }`
+            }
+          >
+            Veterinarians
+          </NavLink>
         </div>
       </nav>
 

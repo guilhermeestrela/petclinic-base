@@ -1,6 +1,6 @@
 # Frontend 02: Veterinarian directory
 
-**Status:** Proposed
+**Status:** In progress
 
 ## Paired backend plan
 
@@ -12,16 +12,22 @@ Render the veterinarian list from the approved API contract.
 
 ## Tasks
 
-- [ ] Add a typed client for the agreed list query/response; do not mirror the legacy JAXB envelope by assumption.
-- [ ] Render name and specialties, including a localized empty-specialty label.
-- [ ] Add five-item paging controls and loading, empty, and generic error states.
-- [ ] Add component tests and a browser flow against the paired backend; verify ordering and page transitions.
+- [x] Add a typed client for the agreed list query/response; do not mirror the legacy JAXB envelope by assumption.
+- [x] Render name and specialties, including a localized empty-specialty label.
+- [x] Add five-item paging controls and loading, empty, and generic error states.
+- [x] Add component tests; verify ordering and page transitions via a mocked client.
+- [ ] Browser flow against the paired backend (blocked: backend route not implemented; no local Postgres).
 
 ## Acceptance
 
 - The UI shows the backend's approved alphabetical order and five results per page.
 - Empty catalog is an empty state; invalid page behavior follows the API contract.
 - No veterinarian mutation controls are shown.
+
+## Notes
+
+- Component tests mock `listVeterinarians` and verify alphabetical ordering and page transitions without a live backend.
+- The browser flow (end-to-end against the paired Express `/veterinarians` route) remains blocked: the backend route is not implemented and no `TEST_DATABASE_URL`/Postgres is available locally.
 
 ## Sources
 

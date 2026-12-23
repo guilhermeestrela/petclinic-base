@@ -11,6 +11,14 @@ const catalog: Record<Locale, Messages> = {
     "error.internal": "Ocorreu um erro inesperado. Tente novamente mais tarde.",
     "error.validation": "Dados inválidos. Verifique os campos destacados.",
     "error.notFound": "O recurso solicitado não foi encontrado.",
+    "directory.title": "Veterinários",
+    "directory.page.info": "Página {page} de {totalPages}",
+    "directory.page.previous": "Anterior",
+    "directory.page.next": "Próximo",
+    "directory.loading": "Carregando...",
+    "directory.empty": "Nada por aqui ainda.",
+    "directory.error": "Não foi possível carregar os veterinários. Tente novamente mais tarde.",
+    "directory.specialties.empty": "Sem especialidades",
   },
   en: {
     "app.title": "Petclinic",
@@ -18,6 +26,14 @@ const catalog: Record<Locale, Messages> = {
     "error.internal": "An unexpected error occurred. Please try again later.",
     "error.validation": "Invalid input. Please check the highlighted fields.",
     "error.notFound": "The requested resource was not found.",
+    "directory.title": "Veterinarians",
+    "directory.page.info": "Page {page} of {totalPages}",
+    "directory.page.previous": "Previous",
+    "directory.page.next": "Next",
+    "directory.loading": "Loading...",
+    "directory.empty": "Nothing here yet.",
+    "directory.error": "We could not load the veterinarians. Please try again later.",
+    "directory.specialties.empty": "No specialties",
   },
 };
 
@@ -33,6 +49,22 @@ export function getMessage(locale: Locale, key: MessageKey): string {
   }
   const fallback = catalog[defaultLocale]?.[key];
   return fallback ?? key;
+}
+
+/**
+ * Look up a message and interpolate `{ name }` placeholders. Interpolation is
+ * applied only to the resolved value so callers never inject into an unknown
+ * key. Missing keys fall back to the default locale and then the key itself.
+ */
+export function formatMessage(
+  locale: Locale,
+  key: MessageKey,
+  params: Record<string, string | number>,
+): string {
+  const value = getMessage(locale, key);
+  return value.replace(/\{(\w+)\}/g, (match, name: string) =>
+    name in params ? String(params[name]) : match,
+  );
 }
 
 /**
