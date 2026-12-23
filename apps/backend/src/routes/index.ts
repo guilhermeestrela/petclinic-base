@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { handleLiveness, handleReadiness } from "./health.js";
 import { handleVeterinarians } from "./veterinarians.js";
+import { handleOwners } from "./owners.js";
 import type { BackendConfig } from "../config/env.js";
 
 /**
@@ -15,6 +16,7 @@ export function createApiRouter(config: BackendConfig): Router {
   router.get("/healthz", handleLiveness);
   router.get("/readyz", (req, res) => handleReadiness(req, res, config));
   router.get("/veterinarians", handleVeterinarians(config));
+  router.get("/owners", handleOwners());
 
   return router;
 }
